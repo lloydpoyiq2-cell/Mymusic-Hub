@@ -1,299 +1,182 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MyMusic Hub | Melanesia</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10101d;
-  color: white;
-}
-
-header {
-  background: #19172b;
-  padding: 20px;
-  text-align: center;
-  border-bottom: 2px solid #b78b35;
-}
-
-.logo {
-  color: #e7b84d;
-  font-size: 28px;
-  font-weight: bold;
-}
-
-header p {
-  color: #c7c3d6;
-  margin-bottom: 0;
-}
-
-nav {
-  background: #242139;
-  padding: 14px;
-  text-align: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 8px;
-  font-size: 14px;
-}
-
-.hero {
-  padding: 45px 20px;
-  text-align: center;
-  background: linear-gradient(135deg,#33204f,#15152c);
-}
-
-.hero h1 {
-  color: #f0c45e;
-  font-size: 30px;
-}
-
-.hero p {
-  color: #ddd;
-  line-height: 1.6;
-}
-
-button {
-  background: #d4a63e;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 7px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.container {
-  padding: 20px;
-  max-width: 1000px;
-  margin: auto;
-}
-
-h2 {
-  color: #e8bd5a;
-  margin-top: 30px;
-}
-
-.search {
-  width: 100%;
-  padding: 14px;
-  border-radius: 8px;
-  border: 1px solid #777;
-  background: #242139;
-  color: white;
-  font-size: 16px;
-}
-
-.countries, .music-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 12px;
-  margin-top: 15px;
-}
-
-.country, .music-card {
-  background: #211e35;
-  padding: 17px;
-  border-radius: 10px;
-  text-align: center;
-}
-
-.country {
-  border: 1px solid #51446e;
-}
-
-.music-card {
-  text-align: left;
-}
-
-.music-art {
-  background: linear-gradient(135deg,#633b85,#b78b35);
-  height: 115px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 38px;
-}
-
-.music-card h3 {
-  font-size: 16px;
-}
-
-.music-card p {
-  color: #bbb;
-  font-size: 13px;
-}
-
-.music-card button {
-  width: 100%;
-  margin-top: 8px;
-}
-
-.upload {
-  background: #211e35;
-  padding: 22px;
-  border-radius: 10px;
-  margin-top: 25px;
-  line-height: 1.6;
-}
-
-footer {
-  background: #19172b;
-  padding: 25px;
-  text-align: center;
-  color: #aaa;
-  margin-top: 35px;
-}
-
-#message {
-  color: #e8bd5a;
-  margin-top: 12px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#10101d;color:white}
+header{background:#19172b;padding:20px;text-align:center;border-bottom:2px solid #b78b35}
+.logo{color:#e7b84d;font-size:28px;font-weight:bold}
+header p{color:#c7c3d6;margin-bottom:0}
+nav{background:#242139;padding:14px;text-align:center}
+nav a{color:white;text-decoration:none;margin:8px;font-size:14px}
+.hero{padding:45px 20px;text-align:center;background:linear-gradient(135deg,#33204f,#15152c)}
+.hero h1{color:#f0c45e;font-size:30px}
+.hero p{color:#ddd;line-height:1.6}
+button{background:#d4a63e;border:none;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
+.container{padding:20px;max-width:1000px;margin:auto}
+h2{color:#e8bd5a;margin-top:30px}
+.search{width:100%;padding:14px;border-radius:8px;border:1px solid #777;background:#242139;color:white;font-size:16px}
+.countries,.music-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:15px}
+.country,.music-card{background:#211e35;padding:17px;border-radius:10px;text-align:center}
+.country{border:1px solid #51446e}
+.music-card{text-align:left}
+.music-art{background:linear-gradient(135deg,#633b85,#b78b35);height:115px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:38px}
+.music-card h3{font-size:16px}
+.music-card p{color:#bbb;font-size:13px}
+.music-card button{width:100%;margin-top:8px}
+.upload{background:#211e35;padding:22px;border-radius:10px;margin-top:25px;line-height:1.6}
+footer{background:#19172b;padding:25px;text-align:center;color:#aaa;margin-top:35px}
+#message{color:#e8bd5a;margin-top:12px}
+#songStatus{color:#c7c3d6;margin-top:15px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">🎵 MyMusic Hub</div>
-  <p>Your Music. Your Culture. Your Pacific.</p>
+<div class="logo">🎵 MyMusic Hub</div>
+<p>Your Music. Your Culture. Your Pacific.</p>
 </header>
 
 <nav>
-  <a href="#home">Home</a>
-  <a href="#countries">Countries</a>
-  <a href="#music">Explore Music</a>
-  <a href="#artists">Artists</a>
-  <a href="#upload">Upload</a>
+<a href="#home">Home</a>
+<a href="#countries">Countries</a>
+<a href="#music">Explore Music</a>
+<a href="#artists">Artists</a>
 </nav>
 
 <section class="hero" id="home">
-  <h1>Welcome to MyMusic Hub</h1>
-  <p>Discover the sounds, stories and talents of Melanesia.</p>
-  <button onclick="document.getElementById('music').scrollIntoView()">
-    Explore Music
-  </button>
+<h1>Welcome to MyMusic Hub</h1>
+<p>Discover the sounds, stories and talents of Melanesia.</p>
+<button onclick="document.getElementById('music').scrollIntoView()">Explore Music</button>
 </section>
 
 <main class="container">
 
-  <h2>🔎 Search Music</h2>
-  <input
-    class="search"
-    id="search"
-    type="search"
-    placeholder="Search songs or artists..."
-    oninput="searchMusic()"
-  >
+<h2>🔎 Search Music</h2>
+<input class="search" id="search" type="search"
+placeholder="Search songs or artists..." oninput="searchMusic()">
 
-  <h2 id="countries">🌺 Explore Melanesia</h2>
+<h2 id="countries">🌺 Explore Melanesia</h2>
+<div class="countries">
+<div class="country">🇵🇬<br>Papua New Guinea</div>
+<div class="country">🇫🇯<br>Fiji</div>
+<div class="country">🇸🇧<br>Solomon Islands</div>
+<div class="country">🇻🇺<br>Vanuatu</div>
+<div class="country">🇳🇨<br>New Caledonia</div>
+</div>
 
-  <div class="countries">
-    <div class="country">🇵🇬<br>Papua New Guinea</div>
-    <div class="country">🇫🇯<br>Fiji</div>
-    <div class="country">🇸🇧<br>Solomon Islands</div>
-    <div class="country">🇻🇺<br>Vanuatu</div>
-    <div class="country">🇳🇨<br>New Caledonia</div>
-  </div>
+<h2 id="music">🎧 Music Collection</h2>
+<div class="music-grid" id="musicGrid"></div>
+<p id="songStatus">Connecting to MyMusic Hub...</p>
 
-  <h2 id="music">🎧 Music Collection</h2>
+<p id="message"></p>
 
-  <div class="music-grid" id="musicGrid">
-
-    <div class="music-card" data-search="png music">
-      <div class="music-art">🇵🇬</div>
-      <h3>PNG Music</h3>
-      <p>Discover Papua New Guinea sounds.</p>
-      <button onclick="showMessage('PNG music collection coming soon!')">
-        Explore
-      </button>
-    </div>
-
-    <div class="music-card" data-search="fiji music">
-      <div class="music-art">🇫🇯</div>
-      <h3>Fiji Music</h3>
-      <p>Discover Fijian artists.</p>
-      <button onclick="showMessage('Fiji music collection coming soon!')">
-        Explore
-      </button>
-    </div>
-
-    <div class="music-card" data-search="solomon islands music">
-      <div class="music-art">🇸🇧</div>
-      <h3>Solomon Islands</h3>
-      <p>Discover Solomon Islands music.</p>
-      <button onclick="showMessage('Solomon Islands music coming soon!')">
-        Explore
-      </button>
-    </div>
-
-    <div class="music-card" data-search="vanuatu music">
-      <div class="music-art">🇻🇺</div>
-      <h3>Vanuatu Music</h3>
-      <p>Discover Vanuatu artists.</p>
-      <button onclick="showMessage('Vanuatu music collection coming soon!')">
-        Explore
-      </button>
-    </div>
-
-  </div>
-
-  <p id="message"></p>
-
-  <h2 id="artists">🎤 For Pacific Artists</h2>
-
-  <div class="upload" id="upload">
-    <h3>Share Your Music With The World</h3>
-    <p>Are you a Melanesian artist? MyMusic Hub is being developed to help artists share their music with listeners.</p>
-    <p>Artist registration and secure music uploads are coming soon.</p>
-    <button onclick="showMessage('Artist registration coming soon!')">
-      Become an Artist
-    </button>
-  </div>
+<h2 id="artists">🎤 For Pacific Artists</h2>
+<div class="upload">
+<h3>Share Your Music With The World</h3>
+<p>Are you a Melanesian artist? MyMusic Hub is being developed to help artists share their music with listeners.</p>
+<p>Artist registration and secure music uploads are coming soon.</p>
+<button onclick="showMessage('Artist registration is coming soon!')">
+Become an Artist
+</button>
+</div>
 
 </main>
 
 <footer>
-  <h3>🎵 MyMusic Hub</h3>
-  <p>Connecting Melanesian music and culture.</p>
-  <p>© 2026 MyMusic Hub. All rights reserved.</p>
+<h3>🎵 MyMusic Hub</h3>
+<p>Connecting Melanesian music and culture.</p>
+<p>© 2026 MyMusic Hub. All rights reserved.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function searchMusic() {
-  const query = document.getElementById("search")
-    .value.toLowerCase();
+const SUPABASE_URL = "https://diexckmvnprkkvrdcdpm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_BCG6SN4OQu90uEs8LwCV3Q_hiRMYM22";
 
-  const cards = document.querySelectorAll(".music-card");
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-  cards.forEach(card => {
-    const words = card.innerText.toLowerCase();
-    const tags = card.dataset.search || "";
+let songs = [];
 
-    card.style.display =
-      words.includes(query) || tags.includes(query)
-      ? ""
-      : "none";
+async function loadSongs() {
+  const status = document.getElementById("songStatus");
+
+  status.innerText = "Loading approved songs...";
+
+  const { data, error } = await db
+    .from("songs")
+    .select("id,title,artist_name,country")
+    .eq("status", "approved")
+    .order("title");
+
+  if (error) {
+    status.innerText = "Could not load songs. Please check the database permissions and table columns.";
+    console.error(error);
+    return;
+  }
+
+  songs = data || [];
+  displaySongs(songs);
+}
+
+function displaySongs(items) {
+  const grid = document.getElementById("musicGrid");
+  const status = document.getElementById("songStatus");
+
+  grid.innerHTML = "";
+
+  if (items.length === 0) {
+    status.innerText = "No approved songs yet. Be the first artist to join MyMusic Hub!";
+    return;
+  }
+
+  status.innerText = items.length + " approved song(s) available.";
+
+  items.forEach(song => {
+    const card = document.createElement("div");
+    card.className = "music-card";
+
+    const art = document.createElement("div");
+    art.className = "music-art";
+    art.textContent = "🎵";
+
+    const title = document.createElement("h3");
+    title.textContent = song.title || "Untitled";
+
+    const artist = document.createElement("p");
+    artist.textContent = "Artist: " + (song.artist_name || "Unknown");
+
+    const country = document.createElement("p");
+    country.textContent = "Country: " + (song.country || "Pacific");
+
+    card.append(art, title, artist, country);
+    grid.appendChild(card);
   });
+}
+
+function searchMusic() {
+  const query = document.getElementById("search").value.toLowerCase();
+
+  const filtered = songs.filter(song =>
+    [song.title, song.artist_name, song.country]
+      .some(value => (value || "").toLowerCase().includes(query))
+  );
+
+  displaySongs(filtered);
 }
 
 function showMessage(message) {
   document.getElementById("message").innerText = message;
 }
+
+loadSongs();
 </script>
 
 </body>
